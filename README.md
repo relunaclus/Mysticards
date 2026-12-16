@@ -2,7 +2,7 @@
 ## Mysticards Demo
 
 [Repository Link](https://github.com/relunaclus/Mysticards)   
-[Build Link](https://relunaclus.itch.io/coin-collector) (change later)
+[Build Link](https://relunaclus.itch.io/mysticards-demo)
 
 ### Project Outline
 
@@ -89,8 +89,9 @@ yap yap yap yap
 
 #### Instructions to Run
 
-do later
+[itch.io](https://relunaclus.itch.io/mysticards-demo)
 
+Download the zip file from itch.io, unzip it, then run the exe file.
 
 ### Reflection
 
@@ -108,7 +109,25 @@ One flaw with my method is that Unreal is far from an ideal engine for creating 
 
 ### References
 
+Using a Static Camera in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community (s.d.) At: https://dev.epicgames.com/documentation/unreal-engine/using-a-static-camera-in-unreal-engine  
+Making settings for a game using ‘ComboBox(string)’ - Programming & Scripting / Blueprint (2023) At: https://forums.unrealengine.com/t/making-settings-for-a-game-using-combobox-string/784838  
+Blueprint Struct Variables in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Developer Community (s.d.) At: https://dev.epicgames.com/documentation/unreal-engine/blueprint-struct-variables-in-unreal-engine  
+Complete Save & Load System in Unreal Engine 5.8 — 3 Save Slots and Main Menu (Blueprints) | Community tutorial (2026) At: https://dev.epicgames.com/community/learning/tutorials/PWq3m/complete-save-load-system-in-unreal-engine-5-8-3-save-slots-and-main-menu-blueprints  
+
+Balatro on Steam (s.d.) At: https://store.steampowered.com/app/2379780/Balatro/  
+Slay the Spire on Steam (s.d.) At: https://store.steampowered.com/app/646570/Slay_the_Spire/   
+Slay the Spire 2 on Steam (s.d.) At: https://store.steampowered.com/app/2868840/Slay_the_Spire_2/  
+
+ 
+
 
 
 ### Declared Assets
+
+Engine: Unreal Engine 5.8  
+Version Control: Git / Github  
+Majority of In-Game assets created by me with the exception of the following:  
+Urtle Card Art - Conner Vian  
+Sigeon Card Art - Creative Commons  
+Sound Effects - Created by me using jsfxr (s.d.) At: https://sfxr.me/
 
