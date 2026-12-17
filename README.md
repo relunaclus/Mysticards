@@ -6,7 +6,7 @@
 
 ### Project Outline
 
-The Mysticards Demo is a simple demo for a top-down 2.5D card game created in unreal. It takes inspiration both from other digital card games, such as Balatro and Slay The Spire, and from physical card games like Yu-Gi-Oh! and Magic The Gathering. This demo is playable on both Windows and Steam Deck and has support for Steam Deck features such as selection of 16:10 resolutions and controller and touchscreen support.
+The Mysticards Demo is a simple demo for a top-down 2.5D card game created in Unreal Engine 5.8. It takes inspiration both from other digital card games, such as Balatro and Slay The Spire, and from physical card games like Yu-Gi-Oh! and Magic The Gathering. This demo is playable on both Windows and Steam Deck and has support for Steam Deck features such as selection of 16:10 resolutions and controller and touchscreen support.
 
 ### Research
 
@@ -18,9 +18,13 @@ I decided to create a card game to fit with the brief of a game that works on mu
 
 #### Process
 
+The first thing I did was create a basic fixed camera for the game, which views the scene below it.
+
+![image](./README_Assets/31.png)
+
 To create cards I employed the use of data assets to allow for easy to change cards between a set of pre-made options. These card data assets had a few variables that could be applied to any card in the game. 
 
-I M A G E H E R E
+![image](./README_Assets/1.png)
 
 The saved variables are Card Name, Card Type, Creature Type, Starting Attack, Max Health, and Card Image.
 
@@ -30,46 +34,66 @@ These data assets were extremely useful for creating a very simple way to create
 
 To pick up cards, the game draws a line trace from the fixed camera to the position clicked with the mouse, then if a card is clicked on, saves the card and sets a boolean variable for it being picked up to true. When the player then clicks an open slot, the card is placed down, the picked up boolean is set to false, and a separate placed down boolean is set to true. This prevents the player from picking up a card that has already been placed down. 
 
-I M A G E S H E R E
+![image](./README_Assets/2.png)
+![image](./README_Assets/3.png)
+![image](./README_Assets/4.png)
+![image](./README_Assets/5.png)
 
-I handled the clicking to select cards by using an input action. This allows for the right trigger on a gamepad to be used instead of left clicking when selecting a card. During testing I was pleasantly surprised to notice that this already allowed for the touch screen of a Steam Deck to be used to select and place down cards. I added a sound effect to clicking on cards to add additional feedback to the player.
+I handled the clicking to select cards by using an input action. This allows for the right trigger on a gamepad to be used instead of left clicking when selecting a card. During testing I was pleasantly surprised to notice that this also already allowed for the touch screen of a Steam Deck to be used to select and place down cards.
 
 Once the user has taken as many actions as they wish, they may select the End Turn button on the UI, this button does a few things:
 - It ends the game in a loss if the player has zero cards placed down.
 
-I M A G E
+![image](./README_Assets/6.png)
 
 - It ends the game in a win if the enemy has zero cards placed down.
 
-I M A G E
+![image](./README_Assets/7.png)
 
 - It causes all player cards that are placed down to draw a line trace for each enemy card placed down, using this to find the closest enemy card to it, and then damages that card for its attack value.
 
-I M A G E
+![image](./README_Assets/8.png)
+![image](./README_Assets/9.png)
+![image](./README_Assets/10.png)
+![image](./README_Assets/11.png)
 
 - This process is also repeated for enemy cards. The player is given priority, and deals damage before the enemy.
 
-I M A G E
+![image](./README_Assets/12.png)
+![image](./README_Assets/13.png)
 
 - The player draws as many cards as they can from their deck into their empty hand slots.
 
-I M A G E
+![image](./README_Assets/14.png)
+![image](./README_Assets/15.png)
 
 If an enemy or player card reaches 0 HP, it is destroyed. A big part of the game is strategy. The player is incentivised to place cards with higher HP closer to the enemy and lower HP further from the enemy to prevent the lower HP cards from being destroyed earlier.
 
 The player can, at any point, press Escape or E on the Keyboard, (or Start on a gamepad), to enter the pause menu. In the pause menu the player is presented with 3 options: Save/Load Game, Options, and Exit Game.
 
-I M A G E
+![image](./README_Assets/16.png)
 
 The Save/Load Game is also how the player starts a new game (by clicking load to begin.) The player has 3 different slots to save or load in. 
 
-The save system saves the locations of every card on the board, as well as their HP, attack, and type, by saving all of this information as a struct, then splitting the struct on a load. This system also saves the contents of the player's deck and the current turn counter. This should ensure that when loading the state of the game is exactly as it was when it was saved.
+The save system saves the locations of every card on the board, as well as their HP, attack, and type, by saving all of this information in a struct, then splitting the struct on a load. This system also saves the contents of the player's deck and the current turn counter. This should ensure that when loading the state of the game is exactly as it was when it was saved.
 
-V A R I O U S I M A G E S
+![image](./README_Assets/17.png)
+![image](./README_Assets/18.png)
+![image](./README_Assets/19.png)
+![image](./README_Assets/20.png)
+![image](./README_Assets/21.png)
+![image](./README_Assets/22.png)
+![image](./README_Assets/23.png)
+![image](./README_Assets/24.png)
 
 For the options, I was able to successfully implement very basic drop down boxes for changing the overall graphics quality and for changing whether the game was in fullscreen, windowed borderless, or windowed, however I had some issues with setting resolution due to how Unreal automatically formats strings and int points, as well as it using a separate block for applying settings than other user settings. Eventually I was able to create a working system for changing resolution with the assistance of one of my peers. This resolution system also works by taking all valid resolutions for the screen that the game is being played on, which is especially important for creating a game that is also optimised on Steam Deck, which uses an unconventional 16:10 ratio.
 
-L O T S A I M A G E S
+![image](./README_Assets/25.jpg)
+![image](./README_Assets/26.png)
+![image](./README_Assets/27.png)
+![image](./README_Assets/28.png)
+![image](./README_Assets/29.png)
+![image](./README_Assets/30.png)
 
 #### New Approaches
 
@@ -79,11 +103,11 @@ Though this is now far from my first project in Unreal, this was the first time 
 
 #### Early Build User Testing  
 
-yap yap yap
+Some feedback I recieved from earlier builds of the game were that placing cards felt unresponsive due to a lack of feedback to the player. Additionally the game was far too easy with 8 hand slots, allowing the player to very easily overwhelm the enemy. To address these issues I added a simple "click" sound effect to placing a card to help it feel more responsive, and decreased the hand size to just 5.
 
 #### Release Build User Testing
 
-yap yap yap yap
+On the current build of the game, one notable piece of feedback is that the card targetting system is unclear as there is no visual indicator as to which card will attack which other card. The card targetting chooses the closest enemy card, but this is not as clear as it sounds. Other than that the sound effect that I added to selecting and placing down a card helped a lot with adduing a response to the player. Additionally, while the game is still fairly easy, decreasing the hand size by 3 definitely improves the difficulty. An alternate way to address the difficulty issue could have been adjusting the turn system to have the enemy attack before the player instead of how it currently is where the player takes priority. It's important to note that this is only a demo for the game, and a full version would include multiple different enemies all with far more cards than the basic one displayed here.
 
 ### Outcome
 
@@ -101,7 +125,7 @@ Something I definitely benefited from this project was keeping a sense of scale 
 
 #### Negative Analysis
 
-The double-edged sword of having this be only a demo is that while it very effectively showcases a simple battle, it neglects to showcase any more in-depth gameplay such as building a deck or making any other decisions that other card games have with mechanics like card shops or even card removal. The battles are also fairly lacking in depth and the player has very minimal control over battles, which may be frustrating or boring.
+The double-edged sword of having this be only a demo is that while it very effectively showcases a simple battle, it neglects to showcase any more in-depth gameplay such as building a deck or making any other decisions that other card games have with mechanics like card shops or even card removal. The battles are also fairly lacking in depth and the player has very minimal control over battles, which may be frustrating or boring. Additionally, as this was a primarily solo project and I personally am not specialised in asset creation, the artwork in the game is very basic and low-quality.
 
 #### Next Time
 
@@ -116,10 +140,7 @@ Complete Save & Load System in Unreal Engine 5.8 — 3 Save Slots and Main Menu 
 
 Balatro on Steam (s.d.) At: https://store.steampowered.com/app/2379780/Balatro/  
 Slay the Spire on Steam (s.d.) At: https://store.steampowered.com/app/646570/Slay_the_Spire/   
-Slay the Spire 2 on Steam (s.d.) At: https://store.steampowered.com/app/2868840/Slay_the_Spire_2/  
-
- 
-
+Slay the Spire 2 on Steam (s.d.) At: https://store.steampowered.com/app/2868840/Slay_the_Spire_2/
 
 
 ### Declared Assets
@@ -127,7 +148,6 @@ Slay the Spire 2 on Steam (s.d.) At: https://store.steampowered.com/app/2868840/
 Engine: Unreal Engine 5.8  
 Version Control: Git / Github  
 Majority of In-Game assets created by me with the exception of the following:  
-Urtle Card Art - Conner Vian  
-Sigeon Card Art - Creative Commons  
+Urtle Card Art and Assistance with Resolution setting - https://GingerProgrammer.itch.io  
 Sound Effects - Created by me using jsfxr (s.d.) At: https://sfxr.me/
 
